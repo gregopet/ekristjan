@@ -19,6 +19,7 @@ import PupilList from './PupilList.vue';
 import Header from '../Header.vue';
 
 const fromClass = pupilsFromClass
+const audio = new Audio(notificationSound);
 
 onMounted(() => {
   eventBus.on("SendPupil", (ev) => {
@@ -79,8 +80,8 @@ function callPupil(pupil: dto.Pupil) {
 }
 
 function audioHapticFeedback() {
-  const audio = new Audio(notificationSound);
   audio.play();
+
   if (window.navigator?.vibrate) {
     window.navigator.vibrate(600);
   }
