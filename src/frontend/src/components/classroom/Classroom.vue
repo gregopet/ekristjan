@@ -9,7 +9,7 @@ import { onMounted, ref, watch} from "vue";
 import { pupilsFromClass } from "../../data";
 import { eventBus } from '../../events';
 import { type Palette, ColorChoice } from "@/components/palette";
-import notificationSound from '../../assets/message-ringtone-magic.mp3';
+import notificationSound from '../../assets/message-ringtone-magic-echo.mp3';
 import { notification } from "../../swInterop";
 import logo from "../../assets/francetabevka.jpg"
 import {getServerKey, subscribeOnClient, subscribeOnServer} from "@/subscription";
