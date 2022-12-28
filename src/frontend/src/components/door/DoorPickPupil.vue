@@ -73,6 +73,10 @@ async function sendPupil(pupil: dto.Pupil) {
     }),
     closeButton: false,
     timeout: 3500,
+
+    // prevent 'accidents' that would stop summons
+    pauseOnFocusLoss: false,
+    pauseOnHover: false
   });
   router.go(-1);
 }
