@@ -136,4 +136,17 @@ interface TeacherDTO {
     id: number;
     name: string;
 }
+
+type DayOfWeek = "MONDAY" | "TUESDAY" | "WEDNESDAY" | "THURSDAY" | "FRIDAY" | "SATURDAY" | "SUNDAY";
+
+interface Slot {
+    day: DayOfWeek;
+    start: LocalTime;
+}
+
+interface ActivityDTO {
+    id: number;
+    name: string;
+    slots: Slot[];
+}
 }

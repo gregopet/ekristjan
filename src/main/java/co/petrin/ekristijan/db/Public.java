@@ -5,6 +5,7 @@ package co.petrin.ekristijan.db;
 
 
 import co.petrin.ekristijan.db.tables.Activity;
+import co.petrin.ekristijan.db.tables.ActivitySlot;
 import co.petrin.ekristijan.db.tables.Departure;
 import co.petrin.ekristijan.db.tables.ExtraordinaryDeparture;
 import co.petrin.ekristijan.db.tables.PasswordReset;
@@ -43,6 +44,11 @@ public class Public extends SchemaImpl {
      * An after-school activity pupils may have on their schedule
      */
     public final Activity ACTIVITY = Activity.ACTIVITY;
+
+    /**
+     * A time slot at which an activity takes place
+     */
+    public final ActivitySlot ACTIVITY_SLOT = ActivitySlot.ACTIVITY_SLOT;
 
     /**
      * A record of when a pupil had left school
@@ -115,6 +121,7 @@ public class Public extends SchemaImpl {
     public final List<Table<?>> getTables() {
         return Arrays.asList(
             Activity.ACTIVITY,
+            ActivitySlot.ACTIVITY_SLOT,
             Departure.DEPARTURE,
             ExtraordinaryDeparture.EXTRAORDINARY_DEPARTURE,
             PasswordReset.PASSWORD_RESET,

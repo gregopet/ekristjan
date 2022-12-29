@@ -1,5 +1,6 @@
 package co.petrin.ekristijan.dto
 
+import co.petrin.ekristijan.activity.ActivityDTO
 import co.petrin.ekristijan.backoffice.PupilDTO
 import co.petrin.ekristijan.backoffice.TeacherDTO
 import co.petrin.ekristijan.db.DailyDeparture
@@ -27,6 +28,7 @@ fun main(args: Array<String>) {
             PupilAndTimeCommand::class,
             PupilDTO::class,
             TeacherDTO::class,
+            ActivityDTO::class,
         )
     ).definitionsText
     val namespacedDefinition = listOf("namespace dto {", definitions, "}").joinToString("\n")

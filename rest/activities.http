@@ -1,3 +1,7 @@
+### Gets all activities of a given school
+GET {{host}}/activities/
+Authorization: Bearer {{accessToken}}
+
 ### Gets the activities of pupil 1
 GET {{host}}/activities/pupil/7
 Authorization: Bearer {{accessToken}}

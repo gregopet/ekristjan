@@ -1,6 +1,7 @@
 package co.petrin.ekristijan
 
 import co.petrin.ekristijan.activity.forPupil
+import co.petrin.ekristijan.activity.list
 import co.petrin.ekristijan.security.ACCESS_TOKEN_SCOPE
 import io.vertx.core.json.JsonObject
 import io.vertx.ext.auth.jwt.JWTAuth
@@ -19,6 +20,7 @@ class ActivityVerticle(val jooq: DSLContext, val jwtProvider: JWTAuth): Configur
         get("/pupil/:pupilId").blockingHandler { ctx ->
             forPupil(ctx, ctx.pathParam("pupilId").toInt())
         }
+        get("/").blockingHandler(::list)
     }
 
     override suspend fun readConfiguration(conf: JsonObject, forceStatusOutput: Boolean) {

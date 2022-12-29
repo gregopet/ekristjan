@@ -1,0 +1,1 @@
+UPDATE activity SET school_id = 1;

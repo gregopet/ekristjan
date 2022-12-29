@@ -8,18 +8,20 @@ import co.petrin.ekristijan.db.Keys;
 import co.petrin.ekristijan.db.Public;
 import co.petrin.ekristijan.db.tables.records.ActivityRecord;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.function.Function;
 
 import javax.annotation.Nonnull;
 
 import org.jooq.Field;
 import org.jooq.ForeignKey;
-import org.jooq.Function2;
+import org.jooq.Function3;
 import org.jooq.Identity;
 import org.jooq.Name;
 import org.jooq.Record;
 import org.jooq.Records;
-import org.jooq.Row2;
+import org.jooq.Row3;
 import org.jooq.Schema;
 import org.jooq.SelectField;
 import org.jooq.Table;
@@ -62,6 +64,12 @@ public class Activity extends TableImpl<ActivityRecord> {
      * The column <code>public.activity.name</code>. Name of the activity
      */
     public final TableField<ActivityRecord, String> NAME = createField(DSL.name("name"), SQLDataType.CLOB.nullable(false), this, "Name of the activity");
+
+    /**
+     * The column <code>public.activity.school_id</code>. The school that offers
+     * this activity
+     */
+    public final TableField<ActivityRecord, Integer> SCHOOL_ID = createField(DSL.name("school_id"), SQLDataType.INTEGER, this, "The school that offers this activity");
 
     private Activity(Name alias, Table<ActivityRecord> aliased) {
         this(alias, aliased, null);
@@ -116,6 +124,24 @@ public class Activity extends TableImpl<ActivityRecord> {
 
     @Override
     @Nonnull
+    public List<ForeignKey<ActivityRecord, ?>> getReferences() {
+        return Arrays.asList(Keys.ACTIVITY__ACTIVITY_SCHOOL_ID_FKEY);
+    }
+
+    private transient School _school;
+
+    /**
+     * Get the implicit join path to the <code>public.school</code> table.
+     */
+    public School school() {
+        if (_school == null)
+            _school = new School(this, Keys.ACTIVITY__ACTIVITY_SCHOOL_ID_FKEY);
+
+        return _school;
+    }
+
+    @Override
+    @Nonnull
     public Activity as(String alias) {
         return new Activity(DSL.name(alias), this);
     }
@@ -160,19 +186,19 @@ public class Activity extends TableImpl<ActivityRecord> {
     }
 
     // -------------------------------------------------------------------------
-    // Row2 type methods
+    // Row3 type methods
     // -------------------------------------------------------------------------
 
     @Override
     @Nonnull
-    public Row2<Integer, String> fieldsRow() {
-        return (Row2) super.fieldsRow();
+    public Row3<Integer, String, Integer> fieldsRow() {
+        return (Row3) super.fieldsRow();
     }
 
     /**
      * Convenience mapping calling {@link SelectField#convertFrom(Function)}.
      */
-    public <U> SelectField<U> mapping(Function2<? super Integer, ? super String, ? extends U> from) {
+    public <U> SelectField<U> mapping(Function3<? super Integer, ? super String, ? super Integer, ? extends U> from) {
         return convertFrom(Records.mapping(from));
     }
 
@@ -180,7 +206,7 @@ public class Activity extends TableImpl<ActivityRecord> {
      * Convenience mapping calling {@link SelectField#convertFrom(Class,
      * Function)}.
      */
-    public <U> SelectField<U> mapping(Class<U> toType, Function2<? super Integer, ? super String, ? extends U> from) {
+    public <U> SelectField<U> mapping(Class<U> toType, Function3<? super Integer, ? super String, ? super Integer, ? extends U> from) {
         return convertFrom(toType, Records.mapping(from));
     }
 }

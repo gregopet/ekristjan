@@ -5,6 +5,7 @@ package co.petrin.ekristijan.db;
 
 
 import co.petrin.ekristijan.db.tables.Activity;
+import co.petrin.ekristijan.db.tables.ActivitySlot;
 import co.petrin.ekristijan.db.tables.Departure;
 import co.petrin.ekristijan.db.tables.ExtraordinaryDeparture;
 import co.petrin.ekristijan.db.tables.PasswordReset;
@@ -16,6 +17,7 @@ import co.petrin.ekristijan.db.tables.Summon;
 import co.petrin.ekristijan.db.tables.SummonAck;
 import co.petrin.ekristijan.db.tables.Teacher;
 import co.petrin.ekristijan.db.tables.records.ActivityRecord;
+import co.petrin.ekristijan.db.tables.records.ActivitySlotRecord;
 import co.petrin.ekristijan.db.tables.records.DepartureRecord;
 import co.petrin.ekristijan.db.tables.records.ExtraordinaryDepartureRecord;
 import co.petrin.ekristijan.db.tables.records.PasswordResetRecord;
@@ -46,6 +48,7 @@ public class Keys {
     // -------------------------------------------------------------------------
 
     public static final UniqueKey<ActivityRecord> ACTIVITY_PKEY = Internal.createUniqueKey(Activity.ACTIVITY, DSL.name("activity_pkey"), new TableField[] { Activity.ACTIVITY.ACTIVITY_ID }, true);
+    public static final UniqueKey<ActivitySlotRecord> ACTIVITY_SLOT_PKEY = Internal.createUniqueKey(ActivitySlot.ACTIVITY_SLOT, DSL.name("activity_slot_pkey"), new TableField[] { ActivitySlot.ACTIVITY_SLOT.ACTIVITY_SLOT_ID }, true);
     public static final UniqueKey<DepartureRecord> DEPARTURE_PKEY = Internal.createUniqueKey(Departure.DEPARTURE, DSL.name("departure_pkey"), new TableField[] { Departure.DEPARTURE.DEPARTURE_ID }, true);
     public static final UniqueKey<ExtraordinaryDepartureRecord> EXTRAORDINARY_DEPARTURE_DATE_PUPIL_ID_KEY = Internal.createUniqueKey(ExtraordinaryDeparture.EXTRAORDINARY_DEPARTURE, DSL.name("extraordinary_departure_date_pupil_id_key"), new TableField[] { ExtraordinaryDeparture.EXTRAORDINARY_DEPARTURE.DATE, ExtraordinaryDeparture.EXTRAORDINARY_DEPARTURE.PUPIL_ID }, true);
     public static final UniqueKey<ExtraordinaryDepartureRecord> EXTRAORDINARY_DEPARTURE_PKEY = Internal.createUniqueKey(ExtraordinaryDeparture.EXTRAORDINARY_DEPARTURE, DSL.name("extraordinary_departure_pkey"), new TableField[] { ExtraordinaryDeparture.EXTRAORDINARY_DEPARTURE.EXTRAORDINARY_DEPARTURE_ID }, true);
@@ -65,6 +68,8 @@ public class Keys {
     // FOREIGN KEY definitions
     // -------------------------------------------------------------------------
 
+    public static final ForeignKey<ActivityRecord, SchoolRecord> ACTIVITY__ACTIVITY_SCHOOL_ID_FKEY = Internal.createForeignKey(Activity.ACTIVITY, DSL.name("activity_school_id_fkey"), new TableField[] { Activity.ACTIVITY.SCHOOL_ID }, Keys.SCHOOL_PKEY, new TableField[] { School.SCHOOL.SCHOOL_ID }, true);
+    public static final ForeignKey<ActivitySlotRecord, ActivityRecord> ACTIVITY_SLOT__ACTIVITY_SLOT_ACTIVITY_ID_FKEY = Internal.createForeignKey(ActivitySlot.ACTIVITY_SLOT, DSL.name("activity_slot_activity_id_fkey"), new TableField[] { ActivitySlot.ACTIVITY_SLOT.ACTIVITY_ID }, Keys.ACTIVITY_PKEY, new TableField[] { Activity.ACTIVITY.ACTIVITY_ID }, true);
     public static final ForeignKey<DepartureRecord, TeacherRecord> DEPARTURE__DEPARTURE_CANCELLED_BY_TEACHER_ID_FKEY = Internal.createForeignKey(Departure.DEPARTURE, DSL.name("departure_cancelled_by_teacher_id_fkey"), new TableField[] { Departure.DEPARTURE.CANCELLED_BY_TEACHER_ID }, Keys.TEACHER_PKEY, new TableField[] { Teacher.TEACHER.TEACHER_ID }, true);
     public static final ForeignKey<DepartureRecord, PupilRecord> DEPARTURE__DEPARTURE_PUPIL_ID_FKEY = Internal.createForeignKey(Departure.DEPARTURE, DSL.name("departure_pupil_id_fkey"), new TableField[] { Departure.DEPARTURE.PUPIL_ID }, Keys.PUPIL_PKEY, new TableField[] { Pupil.PUPIL.PUPIL_ID }, true);
     public static final ForeignKey<DepartureRecord, TeacherRecord> DEPARTURE__DEPARTURE_TEACHER_ID_FKEY = Internal.createForeignKey(Departure.DEPARTURE, DSL.name("departure_teacher_id_fkey"), new TableField[] { Departure.DEPARTURE.TEACHER_ID }, Keys.TEACHER_PKEY, new TableField[] { Teacher.TEACHER.TEACHER_ID }, true);

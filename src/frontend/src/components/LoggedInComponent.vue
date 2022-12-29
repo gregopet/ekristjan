@@ -40,7 +40,7 @@
 <script lang="ts" setup>
 import {computed, defineComponent, type Ref, ref, watch} from "vue";
 import {useRoute} from "vue-router";
-import {pupils} from "@/data";
+import {pupils, activities} from "@/data";
 import Header from "@/components/Header.vue";
 import {useInterval, useIntervalFn} from "@vueuse/core";
 import {loggedIn, logout as doLogout} from "@/main";
@@ -63,6 +63,14 @@ async function fetchPupils() {
     mergePupils(newPupils);
   }
   error.value = !resp.ok
+}
+
+async function fetchActivities() {
+  const resp = await fetch("/activities/")
+  if (resp.ok) {
+    const newActivities = await resp.json() as dto.ActivityDTO[];
+    activities.splice(0, activities.length, ...newActivities)
+  }
 }
 
 /** Overwrites properties of existing pupils so their properties update even when injected into a dialogue or somewhere */
@@ -96,6 +104,7 @@ function mergePupils(newPupils: dto.DailyDeparture[]) {
 
 
 useIntervalFn(fetchPupils, 2000, { immediate: true, immediateCallback: true })
+fetchActivities();
 
 // logout users
 function logout() {

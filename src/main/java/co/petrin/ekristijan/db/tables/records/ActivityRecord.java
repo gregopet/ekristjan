@@ -7,11 +7,12 @@ package co.petrin.ekristijan.db.tables.records;
 import co.petrin.ekristijan.db.tables.Activity;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import org.jooq.Field;
 import org.jooq.Record1;
-import org.jooq.Record2;
-import org.jooq.Row2;
+import org.jooq.Record3;
+import org.jooq.Row3;
 import org.jooq.impl.UpdatableRecordImpl;
 
 
@@ -19,7 +20,7 @@ import org.jooq.impl.UpdatableRecordImpl;
  * An after-school activity pupils may have on their schedule
  */
 @SuppressWarnings({ "all", "unchecked", "rawtypes" })
-public class ActivityRecord extends UpdatableRecordImpl<ActivityRecord> implements Record2<Integer, String> {
+public class ActivityRecord extends UpdatableRecordImpl<ActivityRecord> implements Record3<Integer, String, Integer> {
 
     private static final long serialVersionUID = 1L;
 
@@ -53,6 +54,23 @@ public class ActivityRecord extends UpdatableRecordImpl<ActivityRecord> implemen
         return (String) get(1);
     }
 
+    /**
+     * Setter for <code>public.activity.school_id</code>. The school that offers
+     * this activity
+     */
+    public void setSchoolId(@Nullable Integer value) {
+        set(2, value);
+    }
+
+    /**
+     * Getter for <code>public.activity.school_id</code>. The school that offers
+     * this activity
+     */
+    @Nullable
+    public Integer getSchoolId() {
+        return (Integer) get(2);
+    }
+
     // -------------------------------------------------------------------------
     // Primary key information
     // -------------------------------------------------------------------------
@@ -64,19 +82,19 @@ public class ActivityRecord extends UpdatableRecordImpl<ActivityRecord> implemen
     }
 
     // -------------------------------------------------------------------------
-    // Record2 type implementation
+    // Record3 type implementation
     // -------------------------------------------------------------------------
 
     @Override
     @Nonnull
-    public Row2<Integer, String> fieldsRow() {
-        return (Row2) super.fieldsRow();
+    public Row3<Integer, String, Integer> fieldsRow() {
+        return (Row3) super.fieldsRow();
     }
 
     @Override
     @Nonnull
-    public Row2<Integer, String> valuesRow() {
-        return (Row2) super.valuesRow();
+    public Row3<Integer, String, Integer> valuesRow() {
+        return (Row3) super.valuesRow();
     }
 
     @Override
@@ -93,6 +111,12 @@ public class ActivityRecord extends UpdatableRecordImpl<ActivityRecord> implemen
 
     @Override
     @Nonnull
+    public Field<Integer> field3() {
+        return Activity.ACTIVITY.SCHOOL_ID;
+    }
+
+    @Override
+    @Nonnull
     public Integer component1() {
         return getActivityId();
     }
@@ -101,6 +125,12 @@ public class ActivityRecord extends UpdatableRecordImpl<ActivityRecord> implemen
     @Nonnull
     public String component2() {
         return getName();
+    }
+
+    @Override
+    @Nullable
+    public Integer component3() {
+        return getSchoolId();
     }
 
     @Override
@@ -113,6 +143,12 @@ public class ActivityRecord extends UpdatableRecordImpl<ActivityRecord> implemen
     @Nonnull
     public String value2() {
         return getName();
+    }
+
+    @Override
+    @Nullable
+    public Integer value3() {
+        return getSchoolId();
     }
 
     @Override
@@ -131,9 +167,17 @@ public class ActivityRecord extends UpdatableRecordImpl<ActivityRecord> implemen
 
     @Override
     @Nonnull
-    public ActivityRecord values(@Nonnull Integer value1, @Nonnull String value2) {
+    public ActivityRecord value3(@Nullable Integer value) {
+        setSchoolId(value);
+        return this;
+    }
+
+    @Override
+    @Nonnull
+    public ActivityRecord values(@Nonnull Integer value1, @Nonnull String value2, @Nullable Integer value3) {
         value1(value1);
         value2(value2);
+        value3(value3);
         return this;
     }
 
@@ -151,10 +195,11 @@ public class ActivityRecord extends UpdatableRecordImpl<ActivityRecord> implemen
     /**
      * Create a detached, initialised ActivityRecord
      */
-    public ActivityRecord(@Nonnull Integer activityId, @Nonnull String name) {
+    public ActivityRecord(@Nonnull Integer activityId, @Nonnull String name, @Nullable Integer schoolId) {
         super(Activity.ACTIVITY);
 
         setActivityId(activityId);
         setName(name);
+        setSchoolId(schoolId);
     }
 }

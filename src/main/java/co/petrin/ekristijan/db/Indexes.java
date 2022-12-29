@@ -4,6 +4,7 @@
 package co.petrin.ekristijan.db;
 
 
+import co.petrin.ekristijan.db.tables.ActivitySlot;
 import co.petrin.ekristijan.db.tables.Departure;
 import co.petrin.ekristijan.db.tables.ExtraordinaryDeparture;
 import co.petrin.ekristijan.db.tables.Summon;
@@ -25,6 +26,7 @@ public class Indexes {
     // INDEX definitions
     // -------------------------------------------------------------------------
 
+    public static final Index IDX_ACTIVITY_SLOT_ACTIVITY = Internal.createIndex(DSL.name("idx_activity_slot_activity"), ActivitySlot.ACTIVITY_SLOT, new OrderField[] { ActivitySlot.ACTIVITY_SLOT.ACTIVITY_ID }, false);
     public static final Index IDX_DEPARTURE_PUPIL = Internal.createIndex(DSL.name("idx_departure_pupil"), Departure.DEPARTURE, new OrderField[] { Departure.DEPARTURE.PUPIL_ID, Departure.DEPARTURE.TIME }, false);
     public static final Index IDX_EXTRAORDINARY_DEPARTURE_PUPIL = Internal.createIndex(DSL.name("idx_extraordinary_departure_pupil"), ExtraordinaryDeparture.EXTRAORDINARY_DEPARTURE, new OrderField[] { ExtraordinaryDeparture.EXTRAORDINARY_DEPARTURE.PUPIL_ID, ExtraordinaryDeparture.EXTRAORDINARY_DEPARTURE.DATE }, false);
     public static final Index IDX_SUMMON_ACK_SUMMON = Internal.createIndex(DSL.name("idx_summon_ack_summon"), SummonAck.SUMMON_ACK, new OrderField[] { SummonAck.SUMMON_ACK.SUMMON_ID }, false);
