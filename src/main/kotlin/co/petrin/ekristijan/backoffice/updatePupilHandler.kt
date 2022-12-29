@@ -1,6 +1,7 @@
 package co.petrin.ekristijan.backoffice
 
 import co.petrin.ekristijan.BackofficeVerticle
+import co.petrin.ekristijan.db.ActivityQueries
 import co.petrin.ekristijan.db.BackofficeQueries
 import co.petrin.ekristijan.db.tables.records.PupilRecord
 import co.petrin.ekristijan.security.schoolId
@@ -12,33 +13,35 @@ import org.jooq.DSLContext
  * @return 404 if the pupil could not be found
  */
 fun BackofficeVerticle.updatePupilHandler(ctx: RoutingContext) {
-    val updatedPupil = ctx.body().asJsonObject().mapTo(PupilDTO::class.java)
-    if (updatedPupil.id > 0) {
-        updatePupil(updatedPupil, ctx, jooq)
+    val cmd = ctx.body().asJsonObject().mapTo(SavePupilCommand::class.java)
+    if (cmd.pupil.id > 0) {
+        updatePupil(cmd, ctx, jooq)
     } else {
-        insertPupil(updatedPupil, ctx, jooq)
+        insertPupil(cmd, ctx, jooq)
     }
 }
 
-private fun updatePupil(pupil: PupilDTO, ctx: RoutingContext, jooq: DSLContext) {
-    val pupilRecord = BackofficeQueries.getPupil(pupil.id, ctx.schoolId, jooq)
+private fun updatePupil(cmd: SavePupilCommand, ctx: RoutingContext, jooq: DSLContext) {
+    val pupilRecord = BackofficeQueries.getPupil(cmd.pupil.id, ctx.schoolId, jooq)
     if (pupilRecord == null) {
         ctx.response().setStatusCode(404).end()
     } else {
         with(pupilRecord) {
-            updateFromDTO(pupil)
+            updateFromDTO(cmd.pupil)
             update()
         }
+        ActivityQueries.saveForPupil(cmd.pupil.id, cmd.activityIds, jooq)
         ctx.end()
     }
 }
 
-private fun insertPupil(pupil: PupilDTO, ctx: RoutingContext, jooq: DSLContext) {
+private fun insertPupil(cmd: SavePupilCommand, ctx: RoutingContext, jooq: DSLContext) {
     with(PupilRecord()) {
         schoolId = ctx.schoolId
-        updateFromDTO(pupil)
+        updateFromDTO(cmd.pupil)
         attach(jooq.configuration())
         insert()
+        ActivityQueries.saveForPupil(pupilId, cmd.activityIds, jooq)
         ctx.end(pupilId.toString())
     }
 }

@@ -6,6 +6,7 @@ import co.petrin.ekristijan.db.DepartureQueries.pupilBelongingToSameSchoolAsTeac
 import co.petrin.ekristijan.db.Tables.*
 import org.jooq.Condition
 import org.jooq.DSLContext
+import org.jooq.impl.DSL
 import org.jooq.impl.DSL.*
 import java.time.DayOfWeek
 import co.petrin.ekristijan.db.enums.DayOfWeek as DbDay
@@ -27,6 +28,23 @@ object ActivityQueries {
      */
     fun getForSchool(schoolId: Int, trans: DSLContext): List<ActivityDTO> =
         genericGet(trans, ACTIVITY.SCHOOL_ID.eq(schoolId))
+
+    /** Saves the given activity IDs for this pupil, while making sure the school IDs match */
+    fun saveForPupil(pupilId: Int, activityIds: List<Int>, trans: DSLContext) {
+        trans.transaction { c ->
+            val t = DSL.using(c)
+            t.deleteFrom(PUPIL_ACTIVITY).where(PUPIL_ACTIVITY.PUPIL_ID.eq(pupilId)).execute()
+            t.insertInto(PUPIL_ACTIVITY, PUPIL_ACTIVITY.PUPIL_ID, PUPIL_ACTIVITY.ACTIVITY_ID).select(
+                select(`val`(pupilId), ACTIVITY.ACTIVITY_ID)
+                .from(ACTIVITY)
+                .where(
+                    ACTIVITY.ACTIVITY_ID.`in`(activityIds),
+                    ACTIVITY.SCHOOL_ID.eq(
+                        select(PUPIL.SCHOOL_ID).from(PUPIL).where(PUPIL.PUPIL_ID.eq(pupilId)),
+                    ))
+            ).execute()
+        }
+    }
 
     private fun genericGet(trans: DSLContext, condition: Condition) =
         trans

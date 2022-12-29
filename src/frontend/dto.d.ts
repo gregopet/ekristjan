@@ -129,6 +129,11 @@ interface PupilDTO {
     plannedDepartures: ExtraordinaryDeparture[];
 }
 
+interface SavePupilCommand {
+    activityIds: number[];
+    pupil: PupilDTO;
+}
+
 interface TeacherDTO {
     backofficeAccess: boolean;
     email: string;

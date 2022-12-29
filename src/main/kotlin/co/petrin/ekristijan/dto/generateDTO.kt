@@ -2,6 +2,7 @@ package co.petrin.ekristijan.dto
 
 import co.petrin.ekristijan.activity.ActivityDTO
 import co.petrin.ekristijan.backoffice.PupilDTO
+import co.petrin.ekristijan.backoffice.SavePupilCommand
 import co.petrin.ekristijan.backoffice.TeacherDTO
 import co.petrin.ekristijan.db.DailyDeparture
 import co.petrin.ekristijan.departure.PupilAndTimeCommand
@@ -27,6 +28,7 @@ fun main(args: Array<String>) {
             LoginDTO::class,
             PupilAndTimeCommand::class,
             PupilDTO::class,
+            SavePupilCommand::class,
             TeacherDTO::class,
             ActivityDTO::class,
         )

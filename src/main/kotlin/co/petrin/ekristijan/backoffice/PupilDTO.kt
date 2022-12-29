@@ -13,6 +13,11 @@ data class PupilDTO(
     val plannedDepartures: List<ExtraordinaryDeparture>,
 )
 
+data class SavePupilCommand(
+    val pupil: PupilDTO,
+    val activityIds: List<Int>,
+)
+
 data class PupilLeaveDays(
     val monday: LocalTime?,
     val tuesday: LocalTime?,
