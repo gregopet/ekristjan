@@ -1,8 +1,6 @@
 <script lang="ts" setup>
 import {useFetch} from "@vueuse/core";
 import {computed} from "vue";
-import ActivityDTO = dto.ActivityDTO;
-import ActivitySlot = dto.Slot;
 import {compareLocalTime, stripSeconds} from "@/dateAndTime";
 
 
@@ -14,7 +12,7 @@ const stripSecs = stripSeconds;
 const { isFinished, data } = useFetch("/activities/pupil/" + props.pupilId).get().json<dto.ActivityDTO[]>()
 
 /** Today's activities on top (sorted by date), others alphabetically */
-function sortActivities(a: ActivityDTO, b: ActivityDTO): number {
+function sortActivities(a: dto.ActivityDTO, b: dto.ActivityDTO): number {
   // this is not very efficient sorting, cache lookups if it proves costly
   const todaysA = todaysSlot(a)
   const todaysB = todaysSlot(b)
@@ -35,7 +33,7 @@ function sortActivities(a: ActivityDTO, b: ActivityDTO): number {
 const activitiesByName = computed(() => data.value?.sort(sortActivities))
 
 /** Will return any slots from the given activity that take place today */
-function todaysSlot(activity: ActivityDTO): ActivitySlot | undefined {
+function todaysSlot(activity: dto.ActivityDTO): dto.Slot | undefined {
   const today = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'][new Date().getDay()]
   return activity.slots.find( (sl) => sl.day === today);
 }
