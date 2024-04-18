@@ -16,10 +16,12 @@
         <br>
         <button @click="cancelDeparture" v-if="showCancelDepartureButton()" class="bg-red-500 text-white rounded p-2 w-[150px]">Prekliči odhod</button>
       </div>
-      <div class="p-3" v-else-if="props.pupil.summon">
-        Otrok je bil poklican k vratom ob {{ formatDate(props.pupil.summon.time) }}
-        <br>
-        <button @click="cancelDeparture" v-if="showCancelSummonButton()" class="bg-red-500 text-white rounded p-2 w-[150px]">Prekliči poziv</button>
+      <div v-else-if="props.pupil.summon">
+        <span class="p-3">Otrok je bil poklican k vratom ob {{ formatDate(props.pupil.summon.time) }}</span>
+        <div class="flex justify-between">
+          <button @click="cancelDeparture" v-if="showCancelSummonButton()" class="bg-red-500 text-white rounded p-2 w-[150px]">Prekliči poziv</button>
+          <button @click="repeatSummon" v-if="showRepeatSummonButton()" class="bg-orange-800 text-white rounded p-2 w-[150px]">Ponovni poziv</button>
+        </div>
       </div>
       <div class="p-3" v-else>
         <span v-if="props.pupil.departurePlan.leavesAlone">
@@ -49,7 +51,7 @@ import {
   cancelTodaysDepartures,
   pupilDeparted,
   pupilIsSummoned,
-  requestPupilLeaveAlone,
+  requestPupilLeaveAlone, requestPupilSummon,
   requestPupilSummonAck
 } from "@/pupil";
 import {DateTime} from "luxon";
@@ -85,6 +87,10 @@ function showCancelSummonButton(): boolean {
   return pupilIsSummoned(props.pupil)
 }
 
+function showRepeatSummonButton(): boolean {
+  return pupilIsSummoned(props.pupil)
+}
+
 async function sendHome() {
   const req = props.pupil.summon ? requestPupilSummonAck(props.pupil.summon.id) : requestPupilLeaveAlone({
     pupilId: props.pupil.pupil.id,
@@ -108,6 +114,16 @@ async function cancelDeparture() {
     close();
   }
   else {
+    // TODO notify there was an exception
+  }
+}
+
+async function repeatSummon() {
+  const req = requestPupilSummon(props.pupil.pupil)
+  const reply = await fetch(req)
+  if (reply.ok) {
+    close()
+  } else {
     // TODO notify there was an exception
   }
 }
