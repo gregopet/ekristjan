@@ -63,6 +63,12 @@ private fun DepartureVerticle.sendEventNotification(subscription: PushSubscripti
     if (response.statusCode == 410) {
         DeviceQueries.unregisterDevice(subscription.endpoint, jooq)
         LOG.debug("Push notification no longer available, removing")
+    } else if (response.statusCode >= 400) {
+        try {
+            LOG.warn("Push notification sent failed with status ${response.statusCode}: ${response.responseBody}")
+        } catch (t: Throwable) {
+            LOG.error("Could not log why push notification failed", t)
+        }
     }
 }
 
