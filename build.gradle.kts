@@ -1,6 +1,5 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import org.gradle.api.tasks.testing.logging.TestLogEvent.*
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.flywaydb.gradle.task.FlywayMigrateTask
 
 plugins {
@@ -81,8 +80,11 @@ dependencies {
   testImplementation("com.icegreen:greenmail:1.6.2")
 }
 
-val compileKotlin: KotlinCompile by tasks
-compileKotlin.kotlinOptions.jvmTarget = "17"
+java {
+  toolchain {
+    languageVersion.set(JavaLanguageVersion.of(17))
+  }
+}
 
 tasks.withType<ShadowJar> {
   archiveClassifier.set("fat")
