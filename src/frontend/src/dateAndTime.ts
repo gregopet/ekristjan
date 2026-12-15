@@ -22,3 +22,13 @@ export function compareLocalTime(time1: string | dto.LocalTime, time2: string | 
 export function localTimeToday(time: string | dto.LocalTime): Date {
     return DateTime.fromSQL(time as string).toJSDate()
 }
+
+/** Parses an offset date time as it arrives from the API */
+export function parseDateTime(dateTime: string | dto.OffsetDateTime): Date {
+    return DateTime.fromISO(dateTime as string).toJSDate()
+}
+
+/** How much time has passed between an API date time and [now] */
+export function millisSince(dateTime: string | dto.OffsetDateTime, now: Date): number {
+    return now.getTime() - parseDateTime(dateTime).getTime()
+}

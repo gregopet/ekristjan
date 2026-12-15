@@ -5,6 +5,7 @@ import Login from "@/components/public/Login.vue";
 import Office from "@/components/office/Office.vue";
 import OfficePupils from "@/components/office/Pupils.vue";
 import OfficeTeachers from "@/components/office/Teachers.vue";
+import Status from "@/components/status/Status.vue";
 import ResetPassword from "@/components/public/passwordReset/Reset.vue";
 import RequestPasswordReset from "@/components/public/passwordReset/Request.vue";
 import LoggedInComponent from "@/components/LoggedInComponent.vue";
@@ -21,6 +22,7 @@ const routes = [
     { path: '/prijavljen', component: LoggedInComponent, name: 'landing', children: [
         { path: 'ucilnica', component: Classroom, name: 'classroom' },
         { path: 'vrata', component: Door, name: 'frontDoor' },
+        { path: 'status', component: Status, name: 'status' },
         { path: 'vrata/:selectedClass', component: DoorPickPupil, name: 'frontDoorWithClazz', props: true },
         { path: 'pisarna', component: Office, name: 'office', children: [
                 { path: 'ucenci', component: OfficePupils, name: 'officePupils' },
