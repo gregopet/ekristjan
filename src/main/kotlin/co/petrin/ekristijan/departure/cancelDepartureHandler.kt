@@ -4,7 +4,7 @@ import co.petrin.ekristijan.DepartureVerticle
 import co.petrin.ekristijan.db.DepartureQueries
 import co.petrin.ekristijan.security.teacherId
 import io.vertx.ext.web.RoutingContext
-import io.vertx.kotlin.coroutines.awaitBlocking
+import co.petrin.ekristijan.awaitBlockingUnordered
 import org.jooq.impl.DSL
 import org.slf4j.LoggerFactory
 
@@ -24,7 +24,7 @@ suspend fun DepartureVerticle.cancelDepartureHandler(ctx: RoutingContext) {
     val departure = ctx.body().asJsonObject().mapTo(PupilAndTimeCommand::class.java)
     LOG.info("Teacher ${ctx.teacherId} claims pupil ${departure.pupilId} didn't depart after all!")
     ctx.response().setStatusCode(204).end()
-    awaitBlocking {
+    awaitBlockingUnordered {
         jooq.transactionResult { t ->
             DepartureQueries.cancelTodaysDepartures(
                 departure.pupilId,

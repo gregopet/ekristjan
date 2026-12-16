@@ -10,7 +10,7 @@ import co.petrin.ekristijan.security.schoolId
 import co.petrin.ekristijan.security.teacherId
 import io.vertx.core.json.JsonObject
 import io.vertx.ext.web.RoutingContext
-import io.vertx.kotlin.coroutines.awaitBlocking
+import co.petrin.ekristijan.awaitBlockingUnordered
 import nl.martijndwars.webpush.Notification
 import nl.martijndwars.webpush.Urgency
 import org.slf4j.LoggerFactory
@@ -32,7 +32,7 @@ private val TIME_TO_LIVE_SECONDS = 60
 suspend fun DepartureVerticle.summonHandler(ctx: RoutingContext) {
     val pupil = ctx.body().asJsonObject().mapTo(Pupil::class.java)
 
-    awaitBlocking {
+    awaitBlockingUnordered {
         val summonId = DepartureQueries.summonPupil(pupil.id, ctx.teacherId, OffsetDateTime.now(), jooq)
         if (summonId != null) {
             LOG.info("Teacher ${ctx.teacherId} summoning pupil $pupil")

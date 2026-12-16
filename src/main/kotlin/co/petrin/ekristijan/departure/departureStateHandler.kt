@@ -4,7 +4,7 @@ import co.petrin.ekristijan.DepartureVerticle
 import co.petrin.ekristijan.db.DepartureQueries
 import co.petrin.ekristijan.security.schoolId
 import io.vertx.ext.web.RoutingContext
-import io.vertx.kotlin.coroutines.awaitBlocking
+import co.petrin.ekristijan.awaitBlockingUnordered
 import java.time.LocalDate
 
 /**
@@ -13,7 +13,7 @@ import java.time.LocalDate
  * Renders a list of DailyDeparture objects.
  */
 suspend fun DepartureVerticle.departureStateHandler(ctx: RoutingContext, classes: Array<String>?) {
-    awaitBlocking {
+    awaitBlockingUnordered {
         DepartureQueries.dailyDepartures(ctx.schoolId, LocalDate.now(), classes, jooq).let {
             ctx.json(it)
         }

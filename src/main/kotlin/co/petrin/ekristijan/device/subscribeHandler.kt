@@ -7,14 +7,14 @@ import co.petrin.ekristijan.security.teacherId
 import io.vertx.core.Context
 import io.vertx.core.impl.VertxThread
 import io.vertx.ext.web.RoutingContext
-import io.vertx.kotlin.coroutines.awaitBlocking
+import co.petrin.ekristijan.awaitBlockingUnordered
 import kotlinx.coroutines.*
 
 /** Registers a device */
 suspend fun DepartureVerticle.registrationHandler(ctx: RoutingContext) {
     val sub = ctx.body().asJsonObject().mapTo(PushSubscription::class.java)
     ctx.response().setStatusCode(204).end()
-    awaitBlocking {
+    awaitBlockingUnordered {
         DeviceQueries.registerOrUpdateDevice(
             ctx.teacherId, sub, ctx.request().getHeader("User-Agent"), jooq
         )

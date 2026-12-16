@@ -3,7 +3,7 @@ package co.petrin.ekristijan.security
 import co.petrin.ekristijan.SecurityVerticle
 import co.petrin.ekristijan.db.PasswordQueries
 import io.vertx.ext.web.RoutingContext
-import io.vertx.kotlin.coroutines.awaitBlocking
+import co.petrin.ekristijan.awaitBlockingUnordered
 import org.slf4j.LoggerFactory
 
 private val LOG = LoggerFactory.getLogger("LoginVerticle.passwordResetHandler")
@@ -20,7 +20,7 @@ private val LOG = LoggerFactory.getLogger("LoginVerticle.passwordResetHandler")
 suspend fun SecurityVerticle.passwordResetHandler(ctx: RoutingContext) {
     val command = ctx.body().asJsonObject().mapTo(ResetPasswordCommand::class.java)
     val reset = decodePasswordResetFromUser(ctx.user())
-    awaitBlocking {
+    awaitBlockingUnordered {
         val hash = hashPassword(command.password, passEncoder)
         PasswordQueries.passwordReset(reset.teacherEmail, hash, reset.generation, jooq)
     }.let { success ->

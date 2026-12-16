@@ -4,7 +4,7 @@ import co.petrin.ekristijan.SecurityVerticle
 import co.petrin.ekristijan.db.PasswordQueries
 import co.petrin.ekristijan.db.tables.records.TeacherRecord
 import io.vertx.ext.web.RoutingContext
-import io.vertx.kotlin.coroutines.awaitBlocking
+import co.petrin.ekristijan.awaitBlockingUnordered
 import org.slf4j.LoggerFactory
 import java.time.OffsetDateTime
 
@@ -26,7 +26,7 @@ private val LOG = LoggerFactory.getLogger("LoginVerticle.loginHandler")
  */
 suspend fun SecurityVerticle.loginHandler(ctx: RoutingContext) {
     val loginCommand = ctx.body().asJsonObject().mapTo(LoginCommand::class.java)
-    val user = awaitBlocking { PasswordQueries.passwordAttempt(loginCommand.email.trim(), LOGIN_ATTEMPT_DURATION_MINUTES, OffsetDateTime.now(), jooq) }
+    val user = awaitBlockingUnordered { PasswordQueries.passwordAttempt(loginCommand.email.trim(), LOGIN_ATTEMPT_DURATION_MINUTES, OffsetDateTime.now(), jooq) }
 
     when {
         user == null -> {
@@ -61,7 +61,7 @@ suspend fun SecurityVerticle.loginHandler(ctx: RoutingContext) {
 
 /** Responds to the request with login & refresh tokens */
 suspend fun SecurityVerticle.respondWithTokens(teacher: TeacherRecord, ctx: RoutingContext) {
-    awaitBlocking {
+    awaitBlockingUnordered {
         val accessToken = generateAccessToken(teacher, ACCESS_TOKEN_EXPIRY_MINUTES, jwtProvider)
         val refreshToken =
             generateNewRefreshToken(teacher.email, configuration.refreshTokenExpiryInMinutes, jwtProvider)

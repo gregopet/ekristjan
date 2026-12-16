@@ -4,7 +4,7 @@ import co.petrin.ekristijan.SecurityVerticle
 import co.petrin.ekristijan.db.PasswordQueries
 import io.vertx.ext.mail.MailMessage
 import io.vertx.ext.web.RoutingContext
-import io.vertx.kotlin.coroutines.awaitBlocking
+import co.petrin.ekristijan.awaitBlockingUnordered
 import org.slf4j.LoggerFactory
 
 private val LOG = LoggerFactory.getLogger("LoginVerticle.passwordResetRequest")
@@ -23,7 +23,7 @@ typealias ResetUrlGenerator = (token: String) -> String
 suspend fun SecurityVerticle.passwordResetRequest(ctx: RoutingContext, resetPathProvider: ResetUrlGenerator) {
     // if users start complaining, a rate limiter or CAPTCHA might be in order
     val cmd = ctx.body().asJsonObject().mapTo(ResetPasswordRequestCommand::class.java)
-    val user = awaitBlocking { PasswordQueries.findByEmail(cmd.email.trim(), jooq) }
+    val user = awaitBlockingUnordered { PasswordQueries.findByEmail(cmd.email.trim(), jooq) }
 
     if (user == null) {
         LOG.info("User with email ${cmd.email} was not found")
